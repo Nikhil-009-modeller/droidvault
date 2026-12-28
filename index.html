@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DroidVault — Virtual Android Phone &amp; APK Hub</title>
+  <meta
+    name="description"
+    content="Import, inspect, store, download, and manage Android APK files inside an interactive virtual Android phone interface. Connect a cloud emulator stream to run real APKs online."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+          <path d="M10.5 18.5h3" />
+          <path d="M9.5 8.5a2.5 2.5 0 0 1 5 0v2.5h-5V8.5Z" />
+          <circle cx="10.75" cy="9.25" r="0.35" fill="currentColor" stroke="none" />
+          <circle cx="13.25" cy="9.25" r="0.35" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">DroidVault</h1>
+        <p class="brand-subtitle">Virtual Android &amp; APK Hub</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" id="btn-cloud-config" title="Configure Cloud Android Stream">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+        </svg>
+        <span class="hide-mobile">Cloud Stream</span>
+      </button>
+      <button type="button" class="btn btn-icon" id="btn-theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+      <label class="btn btn-primary" id="btn-import-top" for="apk-file-input" style="cursor:pointer;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Import APK</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: APK Importer & Library -->
+    <section class="library-pane" aria-label="APK Vault and Importer">
+      <label
+        class="dropzone"
+        id="apk-dropzone"
+        for="apk-file-input"
+        aria-label="Import APK, XAPK, or ZIP file from your device"
+      >
+        <input
+          type="file"
+          id="apk-file-input"
+          class="ios-file-input"
+          multiple
+        />
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <div class="dropzone-copy">
+          <strong>Tap to choose <code>.apk</code> files (or drag &amp; drop)</strong>
+          <span>Works on iPhone Files, Android, and desktop — parses icons, manifest permissions, DEX count, ABIs &amp; SHA-256 locally.</span>
+        </div>
+      </label>
+
+      <div class="library-notice" role="note">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <p>
+          Imported APKs are saved in browser storage so you can inspect and re-download them anytime.
+          To execute native Android code online, connect a real cloud emulator URL (e.g. Redroid / Appetize.io) via
+          <button type="button" class="inline-link" id="link-open-cloud">Cloud Stream</button>.
+        </p>
+      </div>
+
+      <div class="library-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter apps">
+          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-filter="apk" role="tab" aria-selected="false">Imported APKs</button>
+          <button type="button" class="filter-tab" data-filter="builtin" role="tab" aria-selected="false">Built-in</button>
+        </div>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="library-search" placeholder="Search apps or package..." aria-label="Search apps or package name" />
+        </div>
+      </div>
+
+      <div class="library-list" id="library-list" aria-live="polite"></div>
+
+      <footer class="storage-footer">
+        <div class="storage-meta">
+          <span id="storage-label">Vault storage: 0 MB used</span>
+          <span id="apk-count-label">0 APKs saved</span>
+        </div>
+        <div class="storage-track" aria-hidden="true">
+          <div class="storage-fill" id="storage-fill" style="width: 0%"></div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Right Column: Virtual Android Phone -->
+    <section class="phone-pane" aria-label="Interactive Android Phone">
+      <div class="phone-stage">
+        <div class="phone-controls-bar">
+          <button type="button" class="chip-btn" id="btn-phone-home" title="Go to Home Screen">Home</button>
+          <button type="button" class="chip-btn" id="btn-phone-shade" title="Open Quick Settings">Quick Settings</button>
+          <button type="button" class="chip-btn" id="btn-phone-stream" title="Switch to Cloud Emulator Stream">Cloud Stream</button>
+          <button type="button" class="chip-btn" id="btn-phone-power" title="Lock / Wake Screen">Lock</button>
+        </div>
+
+        <div class="device-frame" id="device-frame">
+          <!-- Side hardware buttons -->
+          <span class="hw-btn hw-vol-up" title="Volume Up" id="hw-vol-up"></span>
+          <span class="hw-btn hw-vol-down" title="Volume Down" id="hw-vol-down"></span>
+          <span class="hw-btn hw-power" title="Power / Lock Screen" id="hw-power"></span>
+
+          <div class="device-screen" id="device-screen" data-wallpaper="emerald" data-phone-theme="dark">
+            <!-- Punch-hole camera & Status Bar -->
+            <div class="status-bar" id="status-bar" role="button" tabindex="0" title="Click to toggle Quick Settings">
+              <div class="status-left">
+                <span class="status-clock" id="status-clock">12:00</span>
+                <span class="status-notif-dot" id="status-notif-dot" hidden></span>
+              </div>
+              <div class="punch-hole" aria-hidden="true"></div>
+              <div class="status-right">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Signal">
+                  <path d="M2 20h2v-4H2v4Zm5 0h2v-8H7v8Zm5 0h2V8h-2v12Zm5 0h2V4h-2v16Z" fill="currentColor" stroke="none" />
+                </svg>
+                <svg id="status-wifi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="Wi-Fi">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                  <circle cx="12" cy="20" r="1" fill="currentColor" />
+                </svg>
+                <span class="battery-pill" aria-label="Battery 87%">
+                  <span class="battery-level"></span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Dynamic Screen Viewport -->
+            <div class="screen-viewport" id="screen-viewport">
+              <!-- Home Screen -->
+              <div class="screen-layer active" id="view-home">
+                <div class="home-header">
+                  <div class="home-date" id="home-date">Tue, Dec 22</div>
+                  <div class="home-search" id="home-search-wrap">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="text" id="phone-search" placeholder="Search phone apps..." aria-label="Search phone apps" />
+                  </div>
+                </div>
+
+                <div class="home-grid" id="home-grid"></div>
+
+                <div class="drawer-handle-wrap">
+                  <button type="button" class="drawer-pill-btn" id="btn-open-drawer">
+                    All Apps
+                  </button>
+                </div>
+
+                <div class="home-dock" id="home-dock"></div>
+              </div>
+
+              <!-- App Drawer -->
+              <div class="screen-layer drawer-layer" id="view-drawer">
+                <div class="drawer-head">
+                  <span>All Installed Apps</span>
+                  <button type="button" class="phone-icon-btn" id="btn-close-drawer" aria-label="Close app drawer">✕</button>
+                </div>
+                <div class="drawer-grid" id="drawer-grid"></div>
+              </div>
+
+              <!-- Active App Container -->
+              <div class="screen-layer app-layer" id="view-app">
+                <div class="app-topbar">
+                  <div class="app-topbar-left">
+                    <button type="button" class="phone-icon-btn" id="btn-app-back" aria-label="Back to home">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                      </svg>
+                    </button>
+                    <span class="app-title" id="active-app-title">App</span>
+                  </div>
+                  <div class="app-topbar-actions" id="active-app-actions"></div>
+                </div>
+                <div class="app-body" id="active-app-body"></div>
+              </div>
+
+              <!-- Recents Switcher -->
+              <div class="screen-layer recents-layer" id="view-recents">
+                <div class="recents-head">
+                  <span>Recent Apps</span>
+                  <button type="button" class="phone-text-btn" id="btn-clear-recents">Clear all</button>
+                </div>
+                <div class="recents-list" id="recents-list"></div>
+              </div>
+
+              <!-- Quick Settings Notification Shade -->
+              <div class="shade-layer" id="shade-layer" aria-hidden="true">
+                <div class="shade-card">
+                  <div class="shade-top">
+                    <span id="shade-time">12:00</span>
+                    <button type="button" class="phone-icon-btn" id="btn-close-shade" aria-label="Close quick settings">✕</button>
+                  </div>
+                  <div class="qs-tiles">
+                    <button type="button" class="qs-tile active" id="qs-wifi">
+                      <span>Wi-Fi</span>
+                      <small>DroidNet</small>
+                    </button>
+                    <button type="button" class="qs-tile" id="qs-airplane">
+                      <span>Airplane</span>
+                      <small>Off</small>
+                    </button>
+                    <button type="button" class="qs-tile active" id="qs-dark">
+                      <span>Dark Mode</span>
+                      <small>On</small>
+                    </button>
+                    <button type="button" class="qs-tile" id="qs-stream">
+                      <span>Cloud OS</span>
+                      <small>Local</small>
+                    </button>
+                  </div>
+                  <label class="brightness-row">
+                    <span>Brightness</span>
+                    <input type="range" id="qs-brightness" min="45" max="100" value="100" />
+                  </label>
+                  <div class="shade-notifs" id="shade-notifs">
+                    <div class="notif-item">
+                      <strong>DroidVault Ready</strong>
+                      <span>Import an APK file on the left to inspect, install, and download it.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lock Screen -->
+              <div class="lock-layer" id="lock-layer" aria-hidden="true">
+                <div class="lock-time" id="lock-time">12:00</div>
+                <div class="lock-date" id="lock-date">Tue, Dec 22</div>
+                <button type="button" class="lock-unlock-btn" id="btn-unlock-phone">
+                  Tap to unlock
+                </button>
+              </div>
+
+              <!-- Volume Toast -->
+              <div class="volume-toast" id="volume-toast" aria-hidden="true">
+                <span>Volume</span>
+                <div class="vol-bar"><div class="vol-fill" id="vol-fill" style="width: 65%"></div></div>
+              </div>
+
+              <!-- Brightness Overlay -->
+              <div class="brightness-dim" id="brightness-dim"></div>
+
+              <!-- Phone Toast -->
+              <div class="phone-toast" id="phone-toast" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- 3-button Android Navigation Bar -->
+            <nav class="nav-bar" aria-label="Android navigation bar">
+              <button type="button" class="nav-btn" id="nav-back" aria-label="Back">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4 6 12l10 8V4Z" />
+                </svg>
+              </button>
+              <button type="button" class="nav-btn" id="nav-home" aria-label="Home">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <circle cx="12" cy="12" r="7" />
+                </svg>
+              </button>
+              <button type="button" class="nav-btn" id="nav-recents" aria-label="Recent apps">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="5" y="5" width="14" height="14" rx="2" />
+                </svg>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cloud Emulator Configuration Modal -->
+  <div class="modal-backdrop" id="cloud-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
+      <div class="modal-header">
+        <h2 id="cloud-modal-title">Cloud Android Stream</h2>
+        <button type="button" class="btn btn-icon" id="btn-close-cloud-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Standard web browsers cannot execute native Android <code>.apk</code> bytecode (ART/Dalvik) directly on your device.
+          To run imported APKs live inside this phone screen, connect a hosted cloud Android stream URL:
+        </p>
+        <ul class="cloud-options">
+          <li><strong>Appetize.io</strong> — Embed URL after uploading your APK</li>
+          <li><strong>Redroid / Docker-Android</strong> — Self-hosted Android container + <code>ws-scrcpy</code> / noVNC HTTPS URL</li>
+        </ul>
+        <label class="form-field">
+          <span>Stream HTTPS URL</span>
+          <input
+            type="url"
+            id="cloud-stream-url"
+            placeholder="https://appetize.io/embed/... or https://your-redroid-host/"
+          />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-clear-cloud-url">Disconnect</button>
+          <button type="button" class="btn btn-primary" id="btn-save-cloud-url">Save &amp; Open Stream</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Toast -->
+  <div class="page-toast" id="page-toast" role="status" aria-live="polite"></div>
+
+  <script src="apk-parser.js"></script>
+  <script src="phone-apps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
